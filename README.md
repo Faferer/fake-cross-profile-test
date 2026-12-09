@@ -23,6 +23,16 @@ Original project: [yezhiyi9670/fake-cross-profile-test](https://github.com/yezhi
 |---|---|
 | ![Dark](docs/screenshot-dark-ru.png) | ![Light](docs/screenshot-light-ru.png) |
 
+## Known side effects (ColorOS)
+
+This is an exploit, not a normal app: while the package is installed, ColorOS disables some of its OEM customizations. Reported side effects:
+
+* the gesture navigation bar stops adapting to the background (black or white everywhere);
+* some stock settings pages/options disappear (for example refresh-rate options);
+* other vendor tweaks may break.
+
+**Uninstall the app and reboot** — this restores the system for the users who reported it. If the gesture bar is still wrong after that, toggle navigation mode (Gestures → 3-button → Gestures), check `oplus_gesture_handle_cui_enable=1`, and restart System UI. We could not reproduce the bar issue on a OnePlus 16 / ColorOS 17: settings stayed the same and the bar behaved normally, so the exact trigger depends on the ROM/launcher build.
+
 ## tl;dr
 
 It is essentially a useless app named `com.android.cts.crossprofilepermissioncontrol`, signed using the universal test key.
