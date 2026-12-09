@@ -17,6 +17,12 @@ Build: `powershell -ExecutionPolicy Bypass -File build-apk.ps1 -Sdk <android-sdk
 
 Original project: [yezhiyi9670/fake-cross-profile-test](https://github.com/yezhiyi9670/fake-cross-profile-test), Apache-2.0.
 
+## Screenshots
+
+| Dark theme | Light theme |
+|---|---|
+| ![Dark](docs/screenshot-dark-ru.png) | ![Light](docs/screenshot-light-ru.png) |
+
 ## tl;dr
 
 It is essentially a useless app named `com.android.cts.crossprofilepermissioncontrol`, signed using the universal test key.
