@@ -16,9 +16,9 @@
   -->
 
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -29,40 +29,53 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="30sp"
-            android:text="What is this?"
+            android:text="@string/title_what"
+            android:textColor="?android:attr/textColorPrimary"
             android:paddingBottom="8dp"
             android:paddingTop="8dp"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:text="This is an app with package name com.android.cts.crossprofilepermissioncontrol, signed using the universal test key."
+            android:text="@string/desc_package"
+            android:textColor="?android:attr/textColorPrimary"
             android:paddingBottom="8dp"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:text="An app with this package name is supposed to be the cross profile test app in the CTS toolkit, but now it is actually an empty app."
+            android:text="@string/desc_empty"
+            android:textColor="?android:attr/textColorPrimary"
             android:paddingBottom="8dp"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:text="When installed on some OEM's custom ROM, it may break some of the OEM's mods, hopefully removing some OEM shitfuckery."
+            android:text="@string/desc_oem"
+            android:textColor="?android:attr/textColorPrimary"
             android:paddingBottom="8dp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="30sp"
-            android:text="How to revert?"
+            android:text="@string/title_revert"
+            android:textColor="?android:attr/textColorPrimary"
             android:paddingBottom="8dp"
             android:paddingTop="8dp"/>
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="16sp"
-            android:text="Uninstall this app and reboot, then the changes made to your system should be reverted."
+            android:text="@string/desc_revert"
+            android:textColor="?android:attr/textColorPrimary"
             android:paddingBottom="8dp"/>
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:text="@string/fork_note"
+            android:textColor="?android:attr/textColorSecondary"
+            android:paddingTop="16dp"/>
     </LinearLayout>
 </ScrollView>

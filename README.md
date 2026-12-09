@@ -2,7 +2,20 @@
 
 > **This app may cause irreversible damage to your system. USE AT YOUR OWN RISK.**
 
-[**Download APK**](./app/release/FakeCrossProfileTest.apk)
+## Fork changes (Faferer)
+
+This fork keeps the original package name and the universal test signature, so it updates over the upstream build and keeps the same effect. Changes:
+
+* **Russian localization** — `values-ru` for the whole info screen (the app follows the system language).
+* **Dark theme fix** — the screen used to be white with light text on ColorOS dark mode. The activity now uses explicit `Theme.Material.Light` / `Theme.Material` (night) themes, `colorBackground` and `textColorPrimary`, so the text is readable in both modes.
+* Version bumped to **1.1** (`versionCode 2`) so it installs as an update.
+* Build without Gradle: `build-apk.ps1` (aapt2 + original `classes.dex` + apksigner with `test-key`).
+
+Download: [**FakeCrossProfileTest-ru.apk**](https://github.com/Faferer/fake-cross-profile-test/releases/latest/download/FakeCrossProfileTest-ru.apk)
+
+Build: `powershell -ExecutionPolicy Bypass -File build-apk.ps1 -Sdk <android-sdk>` (needs build-tools 34.0.0 and platform android-33).
+
+Original project: [yezhiyi9670/fake-cross-profile-test](https://github.com/yezhiyi9670/fake-cross-profile-test), Apache-2.0.
 
 ## tl;dr
 

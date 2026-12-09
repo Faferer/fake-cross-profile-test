@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2020 The Android Open Source Project
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~      http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Fake Cross Profile Test</string>
+    <string name="app_label">Cross Profile Test App</string>
+    <string name="title_what">Что это?</string>
+    <string name="desc_package">Это приложение с именем пакета com.android.cts.crossprofilepermissioncontrol, подписанное универсальным тестовым ключом.</string>
+    <string name="desc_empty">Приложение с таким именем пакета должно быть тестом Cross Profile из набора CTS, но на самом деле это пустышка.</string>
+    <string name="desc_oem">На некоторых вендорских прошивках оно может отключать часть вендорских модификаций — и, надеемся, убирать часть вендорской дичи.</string>
+    <string name="title_revert">Как вернуть всё назад?</string>
+    <string name="desc_revert">Удалите это приложение и перезагрузите телефон — изменения в системе должны откатиться.</string>
+    <string name="fork_note">Сборка форка: русский язык и исправленная тёмная тема — github.com/Faferer/fake-cross-profile-test</string>
+</resources>

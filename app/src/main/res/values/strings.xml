@@ -15,5 +15,13 @@
   ~ limitations under the License.
   -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">Fake Cross Profile Test</string>
     <string name="app_label">Cross Profile Test App</string>
+    <string name="title_what">What is this?</string>
+    <string name="desc_package">This is an app with package name com.android.cts.crossprofilepermissioncontrol, signed using the universal test key.</string>
+    <string name="desc_empty">An app with this package name is supposed to be the cross profile test app in the CTS toolkit, but now it is actually an empty app.</string>
+    <string name="desc_oem">When installed on some OEM\'s custom ROM, it may break some of the OEM\'s mods, hopefully removing some OEM shitfuckery.</string>
+    <string name="title_revert">How to revert?</string>
+    <string name="desc_revert">Uninstall this app and reboot, then the changes made to your system should be reverted.</string>
+    <string name="fork_note">Fork build: Russian localization and dark theme fix — github.com/Faferer/fake-cross-profile-test</string>
 </resources>
