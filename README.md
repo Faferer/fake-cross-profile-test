@@ -33,6 +33,12 @@ This is an exploit, not a normal app: while the package is installed, ColorOS di
 
 **Uninstall the app and reboot** — this restores the system for the users who reported it. If the gesture bar is still wrong after that, toggle navigation mode (Gestures → 3-button → Gestures), check `oplus_gesture_handle_cui_enable=1`, and restart System UI. We could not reproduce the bar issue on a OnePlus 16 / ColorOS 17: settings stayed the same and the bar behaved normally, so the exact trigger depends on the ROM/launcher build.
 
+## Not this app: the "App installed / App updated" window
+
+The white-on-white success screen after installing an APK is **ColorOS system UI**, not this app. It exists in both `com.oplus.appdetail` (`InstallFinishActivity`, `layout_process_success`) and the native `com.android.packageinstaller` — both use the same COUI night colors (`coui_color_label_primary` = `#e6ffffff` on `coui_color_background_with_card` = `#ffffffff`). The app cannot change that screen.
+
+If you need to avoid it, install APKs silently with `pm install` / `adb install` (no finish UI), or use the toolkit's install button. The app's own info screen is a different window; its dark theme is fixed in this fork.
+
 ## tl;dr
 
 It is essentially a useless app named `com.android.cts.crossprofilepermissioncontrol`, signed using the universal test key.
