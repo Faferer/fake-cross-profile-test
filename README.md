@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Fake Cross Profile Test — русский форк для ColorOS" width="100%">
+  <img src="assets/readme-banner.png" alt="Fake Cross Profile Test — русский форк для ColorOS" width="100%">
 </p>
 
 <p align="center"><strong>Форк тестового приложения Cross Profile Test App — ломает часть OEM-модификаций в кастомных Android ROM.</strong></p>
@@ -60,7 +60,9 @@ ColorOS / OnePlus) оно ломает часть OEM-модификаций и 
 * **Исправленная тёмная тема** — раньше окно было белым со светлым текстом в тёмной теме ColorOS.
   Теперь используются явные темы `Theme.Material.Light` / `Theme.Material` (night) и цвета
   `colorBackground` / `textColorPrimary`, текст читается в обеих темах.
-* Версия поднята до **1.1** (`versionCode 2`), чтобы ставиться обновлением.
+* **Иконка приложения** — тёмный квадрат с акцентом `#e94560` в общем стиле проектов; adaptive-иконка и PNG под все плотности.
+* **Системные бары** — цвет статус-бара совпадает с фоном темы, иконки статус-бара читаются в светлой и тёмной теме.
+* Версия поднята до **1.2** (`versionCode 3`), чтобы ставиться обновлением.
 * Сборка без Gradle: `build-apk.ps1` (`aapt2` + оригинальный `classes.dex` + `apksigner` с `test-key/`).
 
 ## Скриншоты

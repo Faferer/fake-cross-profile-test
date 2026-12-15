@@ -23,5 +23,5 @@
     <string name="desc_oem">На некоторых вендорских прошивках оно может отключать часть вендорских модификаций — и, надеемся, убирать часть вендорской дичи.</string>
     <string name="title_revert">Как вернуть всё назад?</string>
     <string name="desc_revert">Удалите это приложение и перезагрузите телефон — изменения в системе должны откатиться.</string>
-    <string name="fork_note">Сборка форка: русский язык и исправленная тёмная тема — github.com/Faferer/fake-cross-profile-test</string>
+    <string name="fork_note">Сборка форка: русский язык, тёмная тема, иконка — github.com/Faferer/fake-cross-profile-test</string>
 </resources>
