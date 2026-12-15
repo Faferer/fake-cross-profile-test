@@ -1,61 +1,146 @@
-# Fake Cross Profile Test
+<p align="center">
+  <img src="assets/readme-banner.svg" alt="Fake Cross Profile Test — русский форк для ColorOS" width="100%">
+</p>
 
-> **This app may cause irreversible damage to your system. USE AT YOUR OWN RISK.**
+<p align="center"><strong>Форк тестового приложения Cross Profile Test App — ломает часть OEM-модификаций в кастомных Android ROM.</strong></p>
+<p align="center">Русский интерфейс · исправленная тёмная тема · готовый APK · та же подпись универсальным test-key.</p>
 
-## Fork changes (Faferer)
+<p align="center">
+  <a href="https://github.com/Faferer/fake-cross-profile-test/releases/latest"><img src="https://img.shields.io/github/v/release/Faferer/fake-cross-profile-test?style=for-the-badge&logo=github&label=Release&color=16a34a" alt="Release"></a>
+  <a href="https://github.com/Faferer/fake-cross-profile-test/releases/latest/download/FakeCrossProfileTest-ru.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F_APK-16a34a?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-3b82f6?style=for-the-badge" alt="Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/Android-8%2B-3ddc84?style=for-the-badge&logo=android&logoColor=white" alt="Android 8+">
+  <img src="https://img.shields.io/badge/ColorOS-OnePlus-eb1c24?style=for-the-badge" alt="ColorOS / OnePlus">
+</p>
 
-This fork keeps the original package name and the universal test signature, so it updates over the upstream build and keeps the same effect. Changes:
+<p align="center">
+  <a href="https://github.com/yezhiyi9670/fake-cross-profile-test"><img src="https://img.shields.io/badge/%D0%9E%D1%80%D0%B8%D0%B3%D0%B8%D0%BD%D0%B0%D0%BB-334155?style=for-the-badge&logo=github&logoColor=white" alt="Upstream"></a>
+  <a href="https://boosty.to/faferer"><img src="https://img.shields.io/badge/Boosty-%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-F15F2C?style=for-the-badge&logo=boosty&logoColor=white" alt="Boosty"></a>
+</p>
 
-* **Russian localization** — `values-ru` for the whole info screen (the app follows the system language).
-* **Dark theme fix** — the screen used to be white with light text on ColorOS dark mode. The activity now uses explicit `Theme.Material.Light` / `Theme.Material` (night) themes, `colorBackground` and `textColorPrimary`, so the text is readable in both modes.
-* Version bumped to **1.1** (`versionCode 2`) so it installs as an update.
-* Build without Gradle: `build-apk.ps1` (aapt2 + original `classes.dex` + apksigner with `test-key`).
+> [!WARNING]
+> **Приложение может нанести необратимый вред системе. Используйте на свой страх и риск.**
+> Это эксплойт, а не обычная программа: пока пакет установлен, некоторые OEM-модификации
+> прошивки отключаются. Перед установкой сделайте резервную копию данных.
 
-Download: [**FakeCrossProfileTest-ru.apk**](https://github.com/Faferer/fake-cross-profile-test/releases/latest/download/FakeCrossProfileTest-ru.apk)
+> [!TIP]
+> Скачать готовый APK: **[FakeCrossProfileTest-ru.apk](https://github.com/Faferer/fake-cross-profile-test/releases/latest/download/FakeCrossProfileTest-ru.apk)**.
+> Он подписан тем же универсальным `test-key`, что и оригинал, поэтому ставится поверх
+> оригинальной сборки и сохраняет эффект.
 
-Build: `powershell -ExecutionPolicy Bypass -File build-apk.ps1 -Sdk <android-sdk>` (needs build-tools 34.0.0 and platform android-33).
+## Содержание
 
-Original project: [yezhiyi9670/fake-cross-profile-test](https://github.com/yezhiyi9670/fake-cross-profile-test), Apache-2.0.
+- [Что это](#что-это)
+- [Что изменено в форке](#что-изменено-в-форке)
+- [Скриншоты](#скриншоты)
+- [Установка и откат](#установка-и-откат)
+- [Побочные эффекты на ColorOS](#побочные-эффекты-на-coloros)
+- [Окно «Приложение установлено» — это не форк](#окно-приложение-установлено--это-не-форк)
+- [Сборка из исходников](#сборка-из-исходников)
+- [Как это работает](#как-это-работает)
+- [Лицензия и благодарности](#лицензия-и-благодарности)
 
-## Screenshots
+## Что это
 
-| Dark theme | Light theme |
+Приложение с именем пакета `com.android.cts.crossprofilepermissioncontrol`, подписанное
+универсальным тестовым ключом Android. При установке на некоторые OEM-прошивки (в частности
+ColorOS / OnePlus) оно ломает часть OEM-модификаций и возвращает ванильное поведение Android —
+например, штатный установщик APK вместо брендового с рекламой.
+
+Обычно удаления приложения и перезагрузки достаточно, чтобы вернуть всё как было. Но, как
+сообщали пользователи, **некоторые изменения могут остаться навсегда** и потребовать сброса
+к заводским настройкам. **USE AT YOUR OWN RISK.**
+
+## Что изменено в форке
+
+Форк сохраняет имя пакета и универсальную тестовую подпись, чтобы ставиться обновлением
+поверх оригинальной сборки и давать тот же эффект.
+
+* **Русская локализация** — `values-ru` для всего информационного экрана (язык берётся из системы).
+* **Исправленная тёмная тема** — раньше окно было белым со светлым текстом в тёмной теме ColorOS.
+  Теперь используются явные темы `Theme.Material.Light` / `Theme.Material` (night) и цвета
+  `colorBackground` / `textColorPrimary`, текст читается в обеих темах.
+* Версия поднята до **1.1** (`versionCode 2`), чтобы ставиться обновлением.
+* Сборка без Gradle: `build-apk.ps1` (`aapt2` + оригинальный `classes.dex` + `apksigner` с `test-key/`).
+
+## Скриншоты
+
+| Тёмная тема | Светлая тема |
 |---|---|
 | ![Dark](docs/screenshot-dark-ru.png) | ![Light](docs/screenshot-light-ru.png) |
 
-## Known side effects (ColorOS)
+## Установка и откат
 
-This is an exploit, not a normal app: while the package is installed, ColorOS disables some of its OEM customizations. Reported side effects:
+1. Скачайте [FakeCrossProfileTest-ru.apk](https://github.com/Faferer/fake-cross-profile-test/releases/latest/download/FakeCrossProfileTest-ru.apk).
+2. Установите как обычное приложение (нужен только этот APK, открывать его не обязательно).
+3. **Перезагрузите телефон** — эффект обычно проявляется после перезагрузки.
 
-* the gesture navigation bar stops adapting to the background (black or white everywhere);
-* some stock settings pages/options disappear (for example refresh-rate options);
-* other vendor tweaks may break.
+**Откат:** удалите приложение и перезагрузите систему. Если жестовая панель всё ещё
+выглядит неправильно, переключите режим навигации (Жесты → 3 кнопки → Жесты), проверьте
+`oplus_gesture_handle_cui_enable=1` и перезапустите System UI.
 
-**Uninstall the app and reboot** — this restores the system for the users who reported it. If the gesture bar is still wrong after that, toggle navigation mode (Gestures → 3-button → Gestures), check `oplus_gesture_handle_cui_enable=1`, and restart System UI. We could not reproduce the bar issue on a OnePlus 16 / ColorOS 17: settings stayed the same and the bar behaved normally, so the exact trigger depends on the ROM/launcher build.
+## Побочные эффекты на ColorOS
 
-## Not this app: the "App installed / App updated" window
+Это эксплойт, а не обычное приложение. Пока пакет установлен, ColorOS отключает часть своих
+OEM-кастомизаций. Сообщённые эффекты:
 
-The white-on-white success screen after installing an APK is **ColorOS system UI**, not this app. It exists in both `com.oplus.appdetail` (`InstallFinishActivity`, `layout_process_success`) and the native `com.android.packageinstaller` — both use the same COUI night colors (`coui_color_label_primary` = `#e6ffffff` on `coui_color_background_with_card` = `#ffffffff`). The app cannot change that screen.
+* жестовая навигационная панель перестаёт подстраиваться под фон (чёрная или белая везде);
+* пропадают некоторые страницы и опции настроек (например, частота обновления экрана);
+* другие вендорские твики могут сломаться.
 
-If you need to avoid it, install APKs silently with `pm install` / `adb install` (no finish UI), or use the toolkit's install button. The app's own info screen is a different window; its dark theme is fixed in this fork.
+**Удалите приложение и перезагрузитесь** — у пользователей, сообщивших о проблеме, это
+возвращает систему. На OnePlus 16 / ColorOS 17 воспроизвести проблему с полосой не удалось:
+настройки оставались прежними, полоса работала нормально, поэтому точный триггер зависит
+от сборки ROM или лаунчера.
 
-## tl;dr
+## Окно «Приложение установлено» — это не форк
 
-It is essentially a useless app named `com.android.cts.crossprofilepermissioncontrol`, signed using the universal test key.
+Белый на белом экран успеха после установки APK — это **системный интерфейс ColorOS**, а не
+это приложение. Он есть и в `com.oplus.appdetail` (`InstallFinishActivity`,
+`layout_process_success`), и в нативном `com.android.packageinstaller` — оба используют одни
+и те же ночные цвета COUI (`coui_color_label_primary` = `#e6ffffff` на
+`coui_color_background_with_card` = `#ffffffff`). Приложение не может изменить этот экран.
 
-This app is made to replicate a certain effect of the Cross Profile Test App. When installed on some OEM-customized ROMs, it will accidentally break some of the OEM's mods, and can hopefully remove some OEM shitfuckery and reveal some hidden options.
+Если он мешает, устанавливайте APK без финального экрана: `pm install` / `adb install` или
+кнопкой установки в Android-CN-To-Global-Toolkit. Собственный информационный экран
+приложения — другое окно; его тёмная тема исправлена в этом форке.
 
-Normally, uninstalling this app and rebooting will revert all changes. However, as reported by some users, **some changes may be permanent and cannot be easily reverted without a factory reset**. USE AT YOUR OWN RISK.
+## Сборка из исходников
 
-## About Cross Profile Test
+Нужны Android SDK с `build-tools 34.0.0`, `platforms/android-33/android.jar` и JDK 21
+(скрипт по умолчанию ищет SDK в `E:\Android\android-sdk`):
 
-Cross Profile Test App is a part of [Google's CTS kit](https://source.android.google.cn/docs/compatibility/cts/downloads#android-13). In 2023, a video-maker [found that](https://www.bilibili.com/video/BV1Ph4y157Vu/?p=1) installing this app will break the ad-filled and potentially jailed APK installer in ColorOS and force the system into using vanilla Android APK installer instead. Other users also reported that many aspects of the user experience had been reverted to vanilla, for example, the appearance of the virtual buttons.
+```powershell
+powershell -ExecutionPolicy Bypass -File build-apk.ps1 -Sdk <путь-к-android-sdk>
+```
 
-"Surprisingly, it crashed! But don't worry. The magic has been injected." the author said in the video. So what is that magic exactly? I tried to figure out with my own OnePlus 9R phone.
+Скрипт собирает ресурсы через `aapt2`, берёт оригинальный `classes.dex` из
+`app/release/FakeCrossProfileTest.apk`, выравнивает `zipalign` и подписывает `apksigner`
+ключом из `test-key/`.
 
-- First I found that one do not need to open the app and click on the button to make it work. Just install and reboot, then it will work.
-- I read the source code of the app, and there's nothing special. It just tries to test the Cross Profile functionality, which has already become a standard in Android 12.
-- I tried to unpack the app with apktool, remove some components and repack. I found that the Cross Profile Test is completely irrelevant with the issue, and an empty app that requests no permission and has virtually no java code or resources still works.
-- Finally I spotted the difference. For the app to work, it must have package name `com.android.cts.crossprofilepermissioncontrol` and must be signed using the universal test key used in Android test builds. See the [test-key](./test-key/) folder.
+## Как это работает
 
-However, I cannot explain HOW it breaks OEM mods. Perhaps I will do this later, or someone else can set out to find out.
+Cross Profile Test App — часть [Google CTS](https://source.android.google.cn/docs/compatibility/cts/downloads#android-13).
+В 2023 году автор видео [обнаружил](https://www.bilibili.com/video/BV1Ph4y157Vu/?p=1), что
+установка этого приложения ломает рекламный установщик APK в ColorOS и заставляет систему
+использовать ванильный Android-установщик. Другие пользователи также сообщали откат к
+ванильному поведению, например виду виртуальных кнопок.
+
+> «Surprisingly, it crashed! But don't worry. The magic has been injected.» — автор видео.
+
+Что именно даёт эффект (исследование на OnePlus 9R):
+
+* открывать приложение и нажимать кнопку не нужно — достаточно установить и перезагрузиться;
+* в исходном коде нет ничего особенного: оно просто проверяет Cross Profile, который стал
+  стандартом ещё в Android 12;
+* после распаковки через `apktool` и удаления компонентов выяснилось, что Cross Profile тут
+  ни при чём: пустое приложение без разрешений и кода всё равно работает;
+* главное — имя пакета `com.android.cts.crossprofilepermissioncontrol` и подпись универсальным
+  тестовым ключом Android (см. [`test-key/`](test-key/));
+* точный механизм влияния на OEM-модификации до сих пор не выяснен.
+
+## Лицензия и благодарности
+
+* Оригинал: [yezhiyi9670/fake-cross-profile-test](https://github.com/yezhiyi9670/fake-cross-profile-test), лицензия **Apache-2.0** (см. [LICENSE](LICENSE)).
+* Русский форк и исправление тёмной темы: [Faferer](https://github.com/Faferer).
+* `com.android.cts.crossprofilepermissioncontrol`, `classes.dex` и универсальный `test-key` взяты из оригинального проекта.
